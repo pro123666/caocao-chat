@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Cao Cao Chat · 曹操对话原型
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Chinese-language chat interface inspired by the historical figure Cao Cao, built with React, TypeScript and Vite.
 
-Currently, two official plugins are available:
+## What to explore
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Responsive chat interface with conversation history stored in the browser.
+- Streaming text responses and an animated character that provides visual feedback while waiting.
+- A server-side chat endpoint for the production build.
 
-## React Compiler
+## Inspect the UI locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the development URL printed by Vite. Rendering the interface does not require a model request; generating a live response requires provider configuration.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run build
+npm run preview
 ```
+
+The preview is the frontend build, not a complete live API deployment. The project includes a Vercel-style [server endpoint](api/chat.js) for the production chat flow. Keep provider credentials on the server; never put secrets in a public frontend build or commit them to Git. Live availability is not verified here.
+
+## Code map
+
+- [src/components/](src/components/) — chat UI and animated mascot
+- [src/api.ts](src/api.ts) — request and stream handling
+- [api/chat.js](api/chat.js) — server-side provider integration
+
+Explore this as an interface prototype; the character's dialogue is AI-generated, not historical fact.
